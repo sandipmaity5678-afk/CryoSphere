@@ -1,70 +1,144 @@
 # CryoSphere
 
-**A computational tool for antifreeze protein and peptide activity prediction.**
+**A computational tool for sequence-based antifreeze protein and peptide activity prediction.**
 
-CryoSphere provides two sequence-based classification pathways for predicting antifreeze activity:
+CryoSphere is a research-oriented application for screening protein and peptide sequences for predicted antifreeze activity. It provides two prediction pathways: a descriptor-based QSAR model and a read-across-based RASAR model.
 
-1. **QSAR-SVC** — calculates 22 sequence-derived descriptors and applies the supplied support vector classifier.
-2. **RASAR-CatBoost** — calculates the same 22 base descriptors, derives Laplacian-kernel read-across descriptors against the fixed reference set, and applies the supplied CatBoost classifier.
+> **Research-use notice:** CryoSphere generates computational predictions; these predictions are not experimental confirmation of antifreeze activity. Interpret results in the context of the model's applicability domain, validation design, and the biological evidence available for each sequence.
 
-> **Research-use note:** CryoSphere provides computational predictions. Predictions are not experimental confirmation of antifreeze activity and should be interpreted within the model's applicability and validation context.
+## Features
+
+- Predict the activity of an individual peptide or protein sequence.
+- Screen multiple sequences using FASTA or Excel input.
+- Choose between QSAR-SVC and RASAR-CatBoost prediction pathways.
+- Export batch predictions and calculated descriptors to an Excel report.
+- Validate sequence input using the 20 standard amino-acid one-letter codes.
+
+## Prediction pathways
+
+### QSAR-SVC
+
+The QSAR pathway calculates 22 sequence-derived descriptors and applies the bundled Support Vector Classifier (SVC) model.
+
+### RASAR-CatBoost
+
+The RASAR pathway calculates the same 22 base descriptors, derives 12 read-across descriptors using the bundled reference set and the Laplacian Kernel, and applies the bundled CatBoost classifier. The supplied configuration uses `ctc = 10` and `gamma = 1`.
+
+The RASAR reference set is fixed for this model release. Query sequences are compared with the bundled reference set; they are not added to it. Do not modify the reference data, feature order, scaler, or model files independently, as this can invalidate predictions.
 
 ## Repository contents
 
-- `app.py` — Streamlit user interface and prediction workflows.
-- `descriptor_engine.py` and `descriptor_tables.json` — sequence validation and calculation of the 22 base descriptors.
-- `qsar_svc_model.joblib` — QSAR-SVC model bundle.
-- `rasar_catboost.cbm` — RASAR CatBoost classifier.
-- `rasar_reference.pkl` — fixed training reference data used by the RASAR pathway.
-- `rasar_scaler.joblib` — RASAR feature scaling information.
-- `rasar/` — RASAR calculation modules included with this tool.
-- `model_validation.json` and `rasar_validation.json` — validation metadata supplied with the project.
-- `CryoSphere_AFP_Banner.png` and `CryoSphere_AFP_Sidebar.png` — interface images.
+| File or directory | Purpose |
+|---|---|
+| `app.py` | Streamlit application and prediction workflows |
+| `descriptor_engine.py` | Sequence validation and calculation of 22 base descriptors |
+| `descriptor_tables.json` | Descriptor lookup tables used by the descriptor engine |
+| `qsar_svc_model.joblib` | Bundled QSAR-SVC model and scaler bundle |
+| `rasar_catboost.cbm` | Bundled RASAR CatBoost classifier |
+| `rasar_reference.pkl` | Fixed reference data for RASAR calculations |
+| `rasar_scaler.joblib` | RASAR feature-scaling information |
+| `rasar/` | RASAR descriptor and prediction modules |
+| `model_validation.json` | QSAR model validation metadata supplied with this release |
+| `rasar_validation.json` | RASAR model validation metadata supplied with this release |
+| `requirements.txt` | Python dependencies |
+| `CryoSphere_AFP_Banner.png`, `CryoSphere_AFP_Sidebar.png` | Application graphics |
+
+## Requirements
+
+- Python 3.10 or 3.11 recommended
+- pip
 
 ## Installation
 
-Python 3.10 or 3.11 is recommended.
+Clone the repository:
 
 ```bash
-# Create and activate a virtual environment
+git clone https://github.com/sandipmaity5678-afk/CryoSphere.git
+cd CryoSphere
+```
+
+Create and activate a virtual environment.
+
+**Windows PowerShell:**
+
+```powershell
 python -m venv .venv
-
-# Windows PowerShell
 .venv\Scripts\Activate.ps1
+```
 
-# macOS / Linux
+**macOS / Linux:**
+
+```bash
+python -m venv .venv
 source .venv/bin/activate
+```
 
-# Install dependencies
+Install the dependencies:
+
+```bash
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-## Run CryoSphere
+## Run the application
 
 ```bash
 streamlit run app.py
 ```
 
-Streamlit will provide a local URL in the terminal, usually `http://localhost:8501`.
+Open the local URL shown in the terminal (usually `http://localhost:8501`).
 
-## Input sequences
+## Input formats
 
-- A single amino-acid sequence can be entered in the application.
-- Batch prediction accepts FASTA or Excel input (with a `Sequence` column; a compound identifier column may also be provided).
-- The sequence validator accepts the 20 standard amino-acid one-letter codes: `ACDEFGHIKLMNPQRSTVWY`.
-- Remove FASTA header text, ambiguous residues, gaps, and stop symbols from sequence fields.
+### Individual sequence
 
-## RASAR reference-set note
+Paste a peptide or protein sequence using the standard one-letter amino-acid alphabet.
 
-The RASAR pathway uses the fixed reference set bundled in `rasar_reference.pkl`. Query sequences are compared against this reference set; they are not appended to it. Do not replace, reorder, or modify the reference data without retraining and revalidating the RASAR model.
+### Batch screening
 
-The supplied RASAR configuration uses the Laplacian Kernel with `ctc=10` and `gamma=1`. The model feature order and calculation workflow are implemented in `app.py` and the `rasar/` modules.
+Supported input formats:
 
-## Reproducibility and validation
+- FASTA files: `.fasta`, `.fa`, `.faa`, or `.txt`
+- Excel workbooks: `.xlsx` with a column named `Sequence`
 
-The accompanying validation JSON files document validation information supplied with this release. Refer to those files and the associated research documentation when reporting performance. Do not interpret reported validation metrics as a guarantee of performance on new datasets.
+An optional identifier column can be included in an Excel workbook to retain sequence IDs in the output. The application also reads FASTA record identifiers.
 
-## Citation and licensing
+The sequence validator accepts the 20 standard amino-acid one-letter codes:
 
-If you use CryoSphere in research, please cite the associated publication or project description when available, and acknowledge the software version used. A project-level open-source license has not been selected in this repository; therefore, public visibility should not be interpreted as an unrestricted license to redistribute or modify the software. Please contact the repository owner for permission until a license is added.
+`ACDEFGHIKLMNPQRSTVWY`
+
+Remove ambiguous residues, gaps, stop symbols, and other unsupported characters before submission. Invalid sequences are flagged during validation.
+
+## Prediction labels and output
+
+The model's encoded classes are:
+
+- `1` — antifreeze-active
+- `0` — non-antifreeze
+
+The application displays the predicted activity category. For batch screening, the downloadable Excel report includes the predictions and calculated descriptor information.
+
+## Validation and interpretation
+
+The repository includes `model_validation.json` and `rasar_validation.json`, which record the validation information associated with the bundled models. Consult these files and the corresponding research documentation when reporting model performance. Reported metrics describe the supplied evaluation and should not be treated as a guarantee of performance on unrelated datasets or newly collected sequences.
+
+Predictions should be interpreted cautiously, particularly for sequences that differ substantially from the model's training and reference data. Independent experimental validation is recommended before drawing biological conclusions.
+
+## Reproducibility
+
+For reproducible use, retain the supplied model files, descriptor tables, RASAR reference data, scaler, and software dependencies together. Do not reorder or replace model features or reference data without retraining and revalidating the corresponding model.
+
+## Citation
+
+If you use CryoSphere in a publication, please cite the associated research article or project description when available and report the repository version or commit used. A formal citation can be added here once the associated publication details are finalized.
+
+## License
+
+No project-wide open-source license has currently been selected for CryoSphere. Public availability of this repository does not by itself grant permission to redistribute, modify, or commercially use the software. Please contact the repository owner for permission until a project-level license is added.
+
+The `rasar/LICENSE` file applies to the included RASAR component as stated in that file; it should not be interpreted as a license for the entire CryoSphere repository.
+
+## Contact
+
+For questions about the software, model implementation, or research use, please open a GitHub issue or contact the repository owner through the GitHub profile.
+
