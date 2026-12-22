@@ -366,7 +366,14 @@ p, li, label { color:var(--ink); }
   color:#52645D !important;
   background:transparent !important;
   border-radius:9px 9px 0 0;
-  font-weight:600;
+  font-weight:800 !important;
+  font-size:17px !important;
+  padding:0.55rem 0.8rem !important;
+}
+.stTabs [data-baseweb="tab"] p,
+.stTabs [data-baseweb="tab"] div {
+  font-weight:800 !important;
+  font-size:17px !important;
 }
 .stTabs [aria-selected="true"] {
   color:#183B35 !important;
@@ -601,38 +608,54 @@ if page == "Home":
 elif page == "About the Platform":
     st.markdown("<div class='hero'><div class='hero-kicker'>ABOUT CRYOSPHERE</div><div class='hero-title'>Antifreeze Protein &amp; Peptide Activity Prediction</div></div>", unsafe_allow_html=True)
     st.markdown("""
-    <div class='panel'><div class='panel-title'>A focused tool for sequence-based screening</div>
-    CryoSphere is a sequence-based research tool for exploring the predicted antifreeze activity of proteins and peptides.
-    <br><br>Submit one sequence for a quick assessment or analyse a collection using FASTA and Excel files. Review predictions in the application and export the results for further analysis.
+    <div class='panel'>
+      <div class='panel-title'>A focused tool for sequence-based screening</div>
+      CryoSphere is a sequence-based research tool for exploring the predicted antifreeze activity of proteins and peptides.
+      <br><br>Submit one sequence for a quick assessment or analyse a collection using FASTA and Excel files. Review predictions in the application and export the results for further analysis.
     </div>
-    <div class='panel'><div class='panel-title'>Modeled Descriptor Information</div>
-    <b>QSAR Descriptors:</b>
-    <br>HESH10:
-    <br>KARS160113:
-    <br>ST3:
-    <br>DPPS8:
-    <br>KARS160106:
-    <br>SIMZ760101:
-    <br>Molecular_Weight_Da:
-    <br>FASGAI3:
-    <br>VHSE2:
-    <br>CHAM830104:
-    <br>KARS160104:
-    <br>TSAJ990101:
-    <br>LEVM760106:
-    <br>HESH2:
-    <br>Cruciani2:
-    <br>T3:
-    <br>BLOSUM3:
-    <br>KARS160112:	
-    <br>OOBM770104:	
-    <br>YUTK870103:	
-    <br>RADA880106:	
-    <br>SUEM840102:
+    <div class='panel'>
+      <div class='panel-title'>Modeled Descriptor Information</div>
+      <p><b>QSAR descriptors (22 sequence-derived descriptors)</b></p>
+      <ul>
+        <li><b>HESH10 and HESH2:</b> Components of the HESH (Hydrophobic, Electronic, Steric and Hydrogen-bonding) amino-acid descriptor system. They encode combined physicochemical information derived from multiple amino-acid properties and should not be interpreted as single isolated properties.</li>
+        <li><b>KARS160113:</b> Weighted domination number of the amino-acid graph, calculated using atomic-number-based vertex weights.</li>
+        <li><b>ST3:</b> Third component of the ST-scale descriptor family, representing amino-acid characteristics through a reduced set of structural and physicochemical variables.</li>
+        <li><b>DPPS8:</b> Eighth component of the Divided Physico-chemical Property Scores (DPPS) system, derived from hydrophobic, electronic, steric and hydrogen-bonding properties.</li>
+        <li><b>KARS160106:</b> Graph radius, defined by the minimum eccentricity in the amino-acid graph.</li>
+        <li><b>SIMZ760101:</b> Transfer free energy of an amino acid, describing its energetics of transfer between physicochemical environments.</li>
+        <li><b>Molecular_Weight_Da:</b> Molecular mass of the peptide or protein sequence, expressed in daltons.</li>
+        <li><b>FASGAI3:</b> Third FASGAI factor, associated with amino-acid side-chain bulkiness.</li>
+        <li><b>VHSE2:</b> Second VHSE component, representing hydrophobic properties of amino acids.</li>
+        <li><b>CHAM830104:</b> Number of atoms in the amino-acid side chain according to the Charton–Charton index.</li>
+        <li><b>KARS160104:</b> Weighted domination number of the amino-acid graph.</li>
+        <li><b>TSAJ990101:</b> Amino-acid volume index that accounts for volumes including crystallographic waters using standard radii and volumes.</li>
+        <li><b>LEVM760106:</b> Van der Waals parameter R0.</li>
+        <li><b>Cruciani2:</b> Second Cruciani principal property, associated with amino-acid hydrophobicity.</li>
+        <li><b>T3:</b> Third T-scale component, belonging to a topological descriptor system developed to encode amino-acid structural characteristics.</li>
+        <li><b>BLOSUM3:</b> Third BLOSUM-derived index, representing amino acids in a reduced numerical property/substitution space derived from BLOSUM62.</li>
+        <li><b>KARS160112:</b> Second-smallest eigenvalue of the graph Laplacian matrix (algebraic connectivity).</li>
+        <li><b>OOBM770104:</b> Average non-bonded energy per residue.</li>
+        <li><b>YUTK870103:</b> Activation Gibbs energy of protein unfolding at pH 7.0.</li>
+        <li><b>RADA880106:</b> Accessible surface area of an amino-acid residue.</li>
+        <li><b>SUEM840102:</b> Zimm–Bragg parameter sigma multiplied by 10<sup>4</sup>, related to alpha-helix nucleation.</li>
+      </ul>
+      <p><b>RASAR descriptors (12 model input features)</b></p>
+      <ul>
+        <li><b>gm*SD Similarity:</b> Product of the Banerjee–Roy concordance coefficient (gm) and the standard deviation of similarity values among selected reference neighbours; combines local class concordance with the dispersion of neighbour similarities.</li>
+        <li><b>gm*Avg.Sim:</b> Product of gm and the average similarity of selected reference neighbours; combines local class concordance with overall mean similarity to the reference neighbourhood.</li>
+        <li><b>RA function (LK):</b> Read-across function calculated using the Laplacian Kernel (LK), integrating similarity-weighted information from neighbouring reference sequences.</li>
+        <li><b>gm_class (LK):</b> Class/sign indicator derived from the sign of the gm concordance coefficient under the Laplacian Kernel similarity framework.</li>
+        <li><b>sm1 (LK):</b> First Banerjee–Roy similarity coefficient, summarising a class-related similarity relationship within the selected reference neighbourhood.</li>
+        <li><b>gm (LK):</b> Banerjee–Roy concordance coefficient, reflecting the balance of positive and negative neighbours together with their relative maximum similarities.</li>
+        <li><b>sm2 (LK):</b> Second Banerjee–Roy similarity coefficient, providing a complementary measure of similarity-based class relationships in the reference neighbourhood.</li>
+        <li><b>Neg.Avg.Sim:</b> Average similarity between the query sequence and the selected non-antifreeze reference neighbours.</li>
+        <li><b>Abs MaxPos-MaxNeg:</b> Absolute difference between the maximum similarity to an antifreeze-active reference and the maximum similarity to a non-antifreeze reference.</li>
+        <li><b>MaxNeg (LK):</b> Maximum Laplacian Kernel similarity to a non-antifreeze reference sequence.</li>
+        <li><b>MaxPos (LK):</b> Maximum Laplacian Kernel similarity to an antifreeze-active reference sequence.</li>
+        <li><b>CVsim (LK):</b> Coefficient of variation of similarity values in the selected reference neighbourhood, describing their relative dispersion.</li>
+      </ul>
+      <p>For the RASAR model, reference sequences are assigned to the antifreeze-active (1) and non-antifreeze (0) classes. These descriptors quantify similarity and class relationships between a query sequence and its reference neighbourhood; they are not direct measurements of ice-binding activity.</p>
     </div>
-    <b>RASAR Descriptors:</b>
-
-
     """, unsafe_allow_html=True)
 
 else:
@@ -640,18 +663,18 @@ else:
     st.markdown("""
     <div class='panel'><div class='panel-title'>Individual sequence</div>
     1. Choose <b>QSAR Prediction</b> or <b>RASAR Prediction</b> from the sidebar.<br>
-    2. Open <b>Single-sequence screening</b>.<br>
-    3. Paste your protein or peptide sequence using standard one-letter amino-acid codes.<br>
+    2. Open <b>Individual Amino Acid Sequence</b>.<br>
+    3. Paste your protein or peptide sequence using the standard one-letter amino-acid codes. Uppercase and lowercase letters are accepted.<br>
     4. Select <b>Run activity prediction</b> and review the result.
     </div>
-    <div class='panel'><div class='panel-title'>Dataset screening</div>
+    <div class='panel'><div class='panel-title'>Batch Amino Acid Sequence</div>
     1. Prepare a FASTA file or an Excel workbook with a <b>Sequence</b> column.<br>
     2. Add a <b>Compound ID</b> column if you want to retain your sequence identifiers.<br>
-    3. Upload the file under <b>Batch sequence screening</b> and run the analysis.<br>
+    3. Upload the file under <b>Batch Amino Acid Sequence</b> and run the analysis.<br>
     4. Download the Excel report containing predictions and calculated descriptors.
     </div>
     <div class='panel'><div class='panel-title'>Sequence format</div>
-    Use the standard one-letter codes for the 20 natural amino acids. Sequences containing unsupported characters will be flagged during validation.
+    Use the standard one-letter codes for the 20 natural amino acids. Both uppercase and lowercase letters are accepted. Sequences containing unsupported characters will be flagged during validation.
     </div>
     """, unsafe_allow_html=True)
 
