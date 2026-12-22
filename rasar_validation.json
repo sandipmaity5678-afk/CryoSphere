@@ -1,0 +1,44 @@
+{
+  "training_rows": 721,
+  "test_rows": 185,
+  "features": [
+    "gm*SD Similarity",
+    "gm*Avg.Sim",
+    "RA function(LK)",
+    "gm_class(LK)",
+    "sm1(LK)()Banerjee-Roy similarity coefficient 1()",
+    "gm(LK)()Banerjee-Roy Coefficient()",
+    "sm2(LK)()Banerjee-Roy similarity coefficient 2()",
+    "Neg.Avg.Sim",
+    "Abs MaxPos-MaxNeg",
+    "MaxNeg(LK)",
+    "MaxPos(LK)",
+    "CVsim(LK)"
+  ],
+  "method": "Laplacian Kernel",
+  "ctc": 10,
+  "gamma": 1,
+  "standardization": "Training mean and sample standard deviation (ddof=1), as in original classification code",
+  "catboost": "CatBoostClassifier(random_seed=0, allow_writing_files=False, auto_class_weights='Balanced')",
+  "test_metrics": {
+    "accuracy": 0.9945945945945946,
+    "mcc": 0.9869376959629632,
+    "precision": 1.0,
+    "sensitivity": 0.9814814814814815,
+    "specificity": 1.0,
+    "balanced_accuracy": 0.9907407407407407,
+    "f1": 0.9906542056074766,
+    "confusion_matrix": [
+      [
+        131,
+        0
+      ],
+      [
+        1,
+        53
+      ]
+    ]
+  },
+  "package_comparison": "12 of 12 original RASAR features reproduced for training and test; max absolute differences below 1e-10",
+  "reference_set": "721 training compounds only; held-out test compounds are not used as reference"
+}

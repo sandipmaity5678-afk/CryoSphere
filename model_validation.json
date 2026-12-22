@@ -1,0 +1,76 @@
+{
+  "training_rows": 721,
+  "test_rows": 185,
+  "training_class_counts": {
+    "0": 522,
+    "1": 199
+  },
+  "test_class_counts": {
+    "0": 131,
+    "1": 54
+  },
+  "features": [
+    "HESH10",
+    "KARS160113",
+    "ST3",
+    "DPPS8",
+    "KARS160106",
+    "SIMZ760101",
+    "Molecular_Weight_Da",
+    "FASGAI3",
+    "VHSE2",
+    "CHAM830104",
+    "KARS160104",
+    "TSAJ990101",
+    "LEVM760106",
+    "HESH2",
+    "Cruciani2",
+    "T3",
+    "BLOSUM3",
+    "KARS160112",
+    "OOBM770104",
+    "YUTK870103",
+    "RADA880106",
+    "SUEM840102"
+  ],
+  "model": "SVC(RBF, C=1.0, gamma=scale, class_weight=balanced, random_state=0)",
+  "test_accuracy": 0.9783783783783784,
+  "test_MCC": 0.9476957873904439,
+  "confusion_matrix_labels_0_1": [
+    [
+      129,
+      2
+    ],
+    [
+      2,
+      52
+    ]
+  ],
+  "classification_report": {
+    "0": {
+      "precision": 0.9847328244274809,
+      "recall": 0.9847328244274809,
+      "f1-score": 0.9847328244274809,
+      "support": 131.0
+    },
+    "1": {
+      "precision": 0.9629629629629629,
+      "recall": 0.9629629629629629,
+      "f1-score": 0.9629629629629629,
+      "support": 54.0
+    },
+    "accuracy": 0.9783783783783784,
+    "macro avg": {
+      "precision": 0.973847893695222,
+      "recall": 0.973847893695222,
+      "f1-score": 0.973847893695222,
+      "support": 185.0
+    },
+    "weighted avg": {
+      "precision": 0.9783783783783784,
+      "recall": 0.9783783783783784,
+      "f1-score": 0.9783783783783784,
+      "support": 185.0
+    }
+  }
+}
