@@ -600,7 +600,7 @@ if page == "Home":
                     seqs = [validate_sequence(str(r.seq)) for r in records]
                 if ids:
                     st.info(f"Ready to analyse {len(seqs)} sequence(s).")
-                    if st.button("▶  Run Batch sequence screening", type="primary", key="batch_predict", use_container_width=True):
+                    if st.button("▶  Run Batch sequence prediction", type="primary", key="batch_predict", use_container_width=True):
                         show_prediction(ids, seqs)
             except Exception as e:
                 st.error(f"Could not process input: {e}")
